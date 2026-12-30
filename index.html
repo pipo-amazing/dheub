@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dheub — FreeLand Browser</title>
+<meta name="description" content="รู้จักผลิตภัณฑ์จาก dheub เริ่มต้นด้วย FreeLand Browser เว็บเบราว์เซอร์สำหรับ Mac ที่ปรับแต่งได้ในแบบของคุณ">
+<link rel="icon" href="dheub.svg">
+<link rel="stylesheet" href="art.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#0f172a;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+nav,footer{display:flex;align-items:center;margin:auto;width:min(1080px,90%);gap:clamp(16px,3vw,40px);font-size:14px}
+nav{height:62px}
+.brand{display:flex;align-items:center;gap:8px;font-size:23px;letter-spacing:-1px;font-weight:650;margin-right:auto}
+.brand img{width:33px;height:33px;border-radius:9px}
+nav a:hover,footer a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:1px solid #ccd2d6;padding:3px 11px;border-radius:30px;cursor:pointer}
+section{text-align:center;overflow:hidden}
+#freeland{background:linear-gradient(180deg,#f6faf6,#dae9df);padding:clamp(44px,7vh,90px) 0 0;color:#19392b}
+h1,h2,p{margin:0}
+h1{font-size:clamp(35px,6.2vw,84px);line-height:1.08;letter-spacing:-.055em;font-weight:650}
+p{font-size:clamp(19px,2vw,28px);margin:12px auto 23px;text-wrap:balance}
+.cta{display:inline-flex;gap:10px;align-items:center;background:#2d513e;color:white;font-size:17px;border-radius:40px;padding:12px 24px;transition:background .2s}
+.cta:hover{background:#416d55}
+.window{margin:clamp(38px,6vh,72px) auto 0;width:min(86%,1080px);border:1px solid #fff;border-bottom:0;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 20px 70px #16362338,0 0 0 1px #2343}
+.bar{background:#f7f9f8;display:grid;place-items:center;height:clamp(40px,4vw,54px);position:relative}
+.bar:before{content:"";position:absolute;left:2.4%;width:11px;height:11px;border-radius:50%;background:#ff6058;box-shadow:18px 0 #febc2e,36px 0 #28c840}
+.bar span{width:46%;background:#e9edeb;border-radius:8px;color:#405049;font-size:12px;padding:5px}
+.scene{height:clamp(360px,39vw,540px);background-size:cover;background-position:50% 51%;display:grid;place-content:center;justify-items:center;gap:18px}
+.tree{width:clamp(78px,8vw,110px);aspect-ratio:1;background-size:cover;border-radius:24%;box-shadow:0 9px 24px #14251640}
+.search{width:clamp(240px,38vw,510px);text-align:left;background:#ffffffed;color:#536059;border-radius:32px;padding:13px 20px;box-shadow:0 6px 24px #14251636;font-size:14px}
+.search svg{vertical-align:middle;margin-right:10px}
+#about{margin-top:12px;background:#0f172a;color:white;padding:88px 6%}
+#about img{width:100px;display:block;margin:auto}
+h2{font-size:48px;letter-spacing:-2px;line-height:1.1}
+#about p{color:#ccd6e7;font-size:20px;max-width:580px}
+footer{padding:27px 0;color:#526071;font-size:13px;justify-content:space-between}
+@media(max-width:600px){nav{font-size:13px;gap:14px}.brand{font-size:19px}.brand img{width:28px;height:28px}.window{width:94%;border-radius:14px 14px 0 0}.bar:before{left:4%;width:8px;height:8px;box-shadow:13px 0 #febc2e,26px 0 #28c840}.bar span{font-size:10px}.scene{height:42svh;min-height:300px}#freeland{padding-top:58px}#about{padding-block:64px}}
+</style>
+</head>
+<body>
+<nav><a href="./" class="brand"><img src="dheub.svg" alt="">dheub</a><a href="#freeland">FreeLand</a><a href="#about" data-en="About">เกี่ยวกับเรา</a><button type="button" aria-label="Switch to English">EN</button></nav>
+<main>
+<section id="freeland">
+<h1>FreeLand Browser</h1>
+<p data-en="Your browser, your rules.">เบราว์เซอร์ในแบบของคุณ</p>
+<a class="cta" href="https://freeland.dheub.com/"><span data-en="Explore FreeLand">รู้จัก FreeLand</span><span aria-hidden="true">↗</span></a>
+<div class="window" aria-hidden="true">
+<div class="bar"><span>freeland.dheub.com</span></div>
+<div class="scene"><div class="tree"></div><div class="search"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg><span data-en="Search or enter an address">ค้นหาหรือป้อนที่อยู่เว็บ</span></div></div>
+</div>
+</section>
+<!-- Add future product sections here, each with its own palette and destination. -->
+<section id="about"><img src="dheub.svg" alt=""><h2>dheub</h2><p data-en="We build software you can make your own, starting with FreeLand Browser for Mac.">เราพัฒนาซอฟต์แวร์ที่คุณปรับให้เข้ากับวิธีใช้งานของตัวเองได้ เริ่มจาก FreeLand Browser สำหรับ Mac</p></section>
+</main>
+<footer><span>© dheub</span><a href="https://freeland.dheub.com/">FreeLand Browser ↗</a></footer>
+<script>
+const button=document.querySelector('button');
+const labels=document.querySelectorAll('[data-en]');
+labels.forEach(el=>el.dataset.th=el.textContent);
+function language(lang){
+ document.documentElement.lang=lang;
+ labels.forEach(el=>el.textContent=el.dataset[lang]);
+ button.textContent=lang==='th'?'EN':'ไทย';
+ button.setAttribute('aria-label',lang==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย');
+}
+button.onclick=()=>{language(document.documentElement.lang==='th'?'en':'th');try{localStorage.setItem('dheub-lang',document.documentElement.lang)}catch{}};
+try{if(localStorage.getItem('dheub-lang')==='en')language('en')}catch{}
+</script>
+</body>
+</html>
