@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<title>dheub — FreeLand Browser</title>
-<meta name="description" content="Explore FreeLand Browser for Mac, a browser by dheub.">
+<title>dheub</title>
+<meta name="description" content="We build software you can make your own.">
 <link rel="icon" href="dheub.svg">
 
 <style>
@@ -14,68 +14,49 @@
 body{margin:0;background:var(--navy);color:#f7faff;font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible,.locale:focus-within{outline:2px solid #91caff;outline-offset:5px}
-nav,footer{display:flex;align-items:center;margin:auto;width:min(1120px,90%);gap:clamp(14px,3vw,42px);font-size:14px}
-header{border-bottom:1px solid var(--rule)}
-nav{min-height:68px}
-.brand{display:flex;align-items:center;font-size:24px;font-weight:650;letter-spacing:-1px;margin-right:auto;gap:4px}
-.brand img{width:41px;height:41px}
-nav a:not(.brand),footer{color:var(--sub);font-weight:300}
-nav a:hover,footer a:hover,.locale:hover{color:white}
-.locale{position:relative;display:flex;align-items:center;gap:7px;color:#e3eafa;font-size:13px;min-height:42px;border-radius:8px}
+header,main,footer{width:min(1080px,88%);margin-inline:auto}
+header{position:relative;padding-block:clamp(58px,9vh,108px) clamp(52px,8vh,96px)}
+h1,h2,h3,p{margin:0}
+h1{display:flex;align-items:center;font-weight:600;letter-spacing:-.038em;font-size:clamp(54px,6vw,84px);line-height:1.05}
+h1 img{width:1.4em;height:1.4em;margin-left:-.38em;margin-right:-.08em}
+.intro{color:var(--sub);font-size:clamp(17px,1.7vw,23px);font-weight:300;line-height:1.65;margin-top:10px;max-width:46ch;text-wrap:balance}
+.locale{position:absolute;top:32px;right:0;display:flex;align-items:center;gap:8px;color:#dfe7f4;font-size:14px;min-height:44px;border-radius:6px}
+.locale:hover{color:white}
 select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
-h1,h2,p{margin:0}
-.product{
-  --paper:#f7f8f5;
-  --ink:#223b2f;
-  --accent:#2e4d3d;
-  --muted:#40584b;
-  --fade:clamp(110px,17vh,200px);
-  color:var(--ink);
-  background:var(--paper);
-}
+#products h2{font-size:clamp(21px,2vw,26px);font-weight:500;letter-spacing:-.015em;margin-bottom:22px}
+.product-list{display:grid;gap:clamp(28px,4vw,56px)}
+.product{border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink)}
 #freeland{
-  background:
-    linear-gradient(to bottom,var(--navy),rgba(15,23,42,.9) 12%,rgba(15,23,42,.5) 46%,rgba(15,23,42,.08) 82%,transparent) top/100% var(--fade) no-repeat,
-    linear-gradient(to top,var(--navy),rgba(15,23,42,.9) 12%,rgba(15,23,42,.5) 46%,rgba(15,23,42,.08) 82%,transparent) bottom/100% var(--fade) no-repeat,
-    linear-gradient(110deg,#c4d8c6 0%,#dbe9dc 37%,#edf4eb 75%,#e5efe4);
+  --ink:#223b2f;--accent:#2e4d3d;--muted:#40584b;
+  --paper:linear-gradient(112deg,#c9ddcd 0%,#dceadd 42%,#eff5ec 100%);
 }
-.product-inner{
-  width:min(1080px,88%);margin:auto;
-  display:grid;grid-template-columns:40% 1fr;gap:8%;align-items:center;
-  padding-block:calc(var(--fade) + clamp(30px,5vh,72px));
-  min-height:clamp(610px,calc(94svh - 68px),940px);
-}
-.product-mark{width:91%;display:block;justify-self:center;height:auto}
-.product-title{font-size:clamp(39px,4.7vw,68px);line-height:1.08;letter-spacing:-.032em;word-spacing:.035em;font-weight:600}
-.caption{font-weight:300;font-size:clamp(16px,1.34vw,19px);line-height:1.7;text-wrap:balance}
-.copy .caption{color:var(--muted);max-width:44ch;margin:20px 0 30px}
-.cta{display:inline-flex;gap:12px;align-items:center;color:white;background:var(--accent);font-size:15px;padding:12px 23px;border-radius:30px;transition:background .18s}
+.product-inner{display:grid;grid-template-columns:40% 1fr;column-gap:6%;align-items:center;padding:clamp(42px,4vw,66px) 7%}
+.product-mark{display:block;width:min(86%,290px);height:auto;justify-self:center}
+.product-title{font-size:clamp(31px,3.65vw,51px);line-height:1.12;letter-spacing:-.032em;font-weight:600}
+.caption{color:var(--muted);max-width:39ch;font-weight:300;font-size:clamp(14px,1.08vw,15px);line-height:1.7;text-wrap:balance;margin:14px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:white;padding:12px 22px;font-size:15px;border-radius:32px}
 .cta:hover{background:var(--ink)}
 .cta:focus-visible{outline-color:var(--ink)}
-#about{display:flex;align-items:center;gap:6%;margin:auto;width:min(1080px,88%);padding:66px 0 80px}
-#about h2{display:flex;gap:8px;align-items:center;font-size:32px;line-height:1.15;letter-spacing:-1px;font-weight:600}
-#about img{width:50px}
-#about p{color:var(--sub);max-width:600px;font-size:16px}
-footer{border-top:1px solid var(--rule);padding:24px 0;justify-content:space-between;font-size:13px}
-@media(max-width:760px){
-  nav{min-height:58px;font-size:13px;gap:15px}
-  .brand{font-size:21px;gap:0}.brand img{width:34px;height:34px}
-  nav>a[href="#products"]{display:none}
-  .locale{gap:5px}
-  .product{--fade:clamp(82px,12svh,120px)}
-  .product-inner{grid-template-columns:100%;gap:32px;text-align:center;min-height:0;padding-block:calc(var(--fade) + 34px)}
-  .product-mark{width:min(54vw,240px)}
-  .product-title{font-size:clamp(30px,9.5vw,49px)}
-  .copy .caption{max-width:36ch;margin:14px auto 24px}
-  #about{flex-direction:column;text-align:center;padding:40px 0 60px;gap:18px}
+footer{display:flex;align-items:center;justify-content:space-between;color:var(--sub);font-size:14px;font-weight:300;margin-top:clamp(56px,7vw,108px);border-top:1px solid var(--rule);padding:28px 0 44px}
+footer a:hover{text-decoration:underline}
+@media(max-width:720px){
+  header,main,footer{width:90%}
+  header{padding:54px 0 42px}
+  .locale{top:14px}
+  .intro{font-size:17px;max-width:32ch}
+  #products h2{margin-bottom:16px}
+  .product{border-radius:19px}
+  .product-inner{grid-template-columns:100%;gap:26px;text-align:center;padding:36px 6% 40px}
+  .product-mark{width:min(48vw,200px)}
+  .product-title{font-size:clamp(26px,8.7vw,40px)}
+  .caption{margin:12px auto 22px;font-size:14px}
 }
 </style>
 </head>
-<body>
-<header><nav>
-<a class="brand" href="#products"><img src="dheub.svg" alt="">dheub</a>
-<a href="#products" data-i="products">Products</a>
-<a href="#about" data-i="about">About</a>
+<body id="top">
+<header>
+<h1><img src="dheub.svg" alt="">dheub</h1>
+<p class="intro" data-i="description">We build software you can make your own.</p>
 <label class="locale">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
 <span id="current" aria-hidden="true">EN</span>
@@ -86,35 +67,36 @@ footer{border-top:1px solid var(--rule);padding:24px 0;justify-content:space-bet
 <option value="zh" lang="zh-Hans">简体中文</option><option value="ja" lang="ja">日本語</option>
 <option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option>
 </select></label>
-</nav></header>
+</header>
 <main>
-<div id="products">
+<section id="products" aria-labelledby="products-title">
+<h2 id="products-title" data-i="products">Products</h2>
+<div class="product-list">
 <!-- Each product owns its artwork, link and localized copy. Scope its theme to its unique ID. -->
 <div class="product" id="freeland" role="region" aria-labelledby="freeland-title">
   <div class="product-inner">
   <img class="product-mark" src="freeland.svg" alt="" width="724" height="750">
   <div class="copy">
-    <h1 class="product-title" id="freeland-title">FreeLand Browser</h1>
-    <p class="caption" data-i="freelandTag">A browser for Mac you can personalize with your favorite extensions.</p>
+    <h3 class="product-title" id="freeland-title">FreeLand Browser</h3>
+    <p class="caption" data-i="freelandTag">FreeLand Browser is built for a more personal way to explore the web. Choose your platform to get started.</p>
     <a class="cta" href="https://freeland.dheub.com/"><span data-i="freelandLink">Explore FreeLand</span>
     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2h11v11"/></svg></a>
   </div>
   </div>
 </div>
-<!-- Insert the next .product div here with an h2 and separate translation keys. -->
+<!-- Insert the next .product div here with an h3 and separate translation keys. -->
 </div>
-<section id="about"><h2><img src="dheub.svg" alt="">dheub</h2>
-<p class="caption" data-i="description">We build software you can make your own, starting with FreeLand Browser for Mac.</p></section>
+</section>
 </main>
-<footer><span>© dheub</span><a href="https://freeland.dheub.com/">FreeLand Browser ↗</a></footer>
+<footer><span>© dheub</span><a href="#top"><span data-i="top">Back to top</span> ↑</a></footer>
 <script>
 const messages={
- th:{products:'ผลิตภัณฑ์',about:'เกี่ยวกับเรา',language:'ภาษา',auto:'ตามเบราว์เซอร์',freelandTag:'เบราว์เซอร์สำหรับ Mac ที่คุณปรับแต่งได้ด้วยส่วนขยายที่เลือกเอง',freelandLink:'รู้จัก FreeLand',description:'เราพัฒนาซอฟต์แวร์ที่ปรับให้เข้ากับวิธีใช้งานของคุณได้ เริ่มจาก FreeLand Browser สำหรับ Mac'},
- en:{products:'Products',about:'About',language:'Language',auto:'Use browser language',freelandTag:'A browser for Mac you can personalize with your favorite extensions.',freelandLink:'Explore FreeLand',description:'We build software you can make your own, starting with FreeLand Browser for Mac.'},
- zh:{products:'产品',about:'关于我们',language:'语言',auto:'跟随浏览器语言',freelandTag:'为 Mac 打造的浏览器。选择喜欢的扩展程序，让浏览体验更符合你的习惯。',freelandLink:'了解 FreeLand',description:'我们致力于打造符合你使用习惯的软件，首款产品是 Mac 版 FreeLand Browser。'},
- ja:{products:'製品',about:'会社概要',language:'言語',auto:'ブラウザの言語に合わせる',freelandTag:'Mac のためのブラウザ。好みの拡張機能を選んで、自分に合った使い方にカスタマイズできます。',freelandLink:'FreeLand について',description:'Mac 向けの FreeLand Browser をはじめ、一人ひとりの使い方に合わせられるソフトウェアを開発しています。'},
- es:{products:'Productos',about:'Nosotros',language:'Idioma',auto:'Usar el idioma del navegador',freelandTag:'Un navegador para Mac que puedes personalizar con las extensiones que tú elijas.',freelandLink:'Descubre FreeLand',description:'Creamos software que se adapta a ti. Nuestro primer producto es FreeLand Browser para Mac.'},
- fr:{products:'Produits',about:'À propos',language:'Langue',auto:'Langue du navigateur',freelandTag:'Un navigateur pour Mac à personnaliser avec les extensions de votre choix.',freelandLink:'Découvrir FreeLand',description:'Nous créons des logiciels qui s’adaptent à vos habitudes, à commencer par FreeLand Browser pour Mac.'}
+ th:{products:'ผลิตภัณฑ์ของเรา',top:'กลับขึ้นด้านบน',language:'ภาษา',auto:'ตามเบราว์เซอร์',freelandTag:'FreeLand Browser ออกแบบมาให้คุณท่องเว็บในแบบของตัวเอง เลือกแพลตฟอร์มของคุณเพื่อเริ่มใช้งาน',freelandLink:'รู้จัก FreeLand',description:'เราพัฒนาซอฟต์แวร์ที่คุณปรับให้เข้ากับวิธีทำงานของตัวเองได้'},
+ en:{products:'Our products',top:'Back to top',language:'Language',auto:'Use browser language',freelandTag:'FreeLand Browser is built for a more personal way to explore the web. Choose your platform to get started.',freelandLink:'Explore FreeLand',description:'We build software you can make your own.'},
+ zh:{products:'产品',top:'返回顶部',language:'语言',auto:'跟随浏览器语言',freelandTag:'FreeLand Browser 让你以自己的方式探索网络。选择你的平台，开始使用。',freelandLink:'了解 FreeLand',description:'我们开发的软件，可以按你的使用习惯自由定制。'},
+ ja:{products:'製品',top:'ページ上部へ',language:'言語',auto:'ブラウザの言語に合わせる',freelandTag:'FreeLand Browser は、自分らしくウェブを楽しめるように設計されています。お使いのプラットフォームを選んで始めましょう。',freelandLink:'FreeLand について',description:'一人ひとりの使い方に合わせられるソフトウェアを開発しています。'},
+ es:{products:'Nuestros productos',top:'Volver arriba',language:'Idioma',auto:'Usar el idioma del navegador',freelandTag:'FreeLand Browser está diseñado para que explores la web a tu manera. Elige tu plataforma para empezar.',freelandLink:'Descubre FreeLand',description:'Creamos software que puedes adaptar a tu forma de trabajar.'},
+ fr:{products:'Nos produits',top:'Haut de page',language:'Langue',auto:'Langue du navigateur',freelandTag:'FreeLand Browser vous permet d’explorer le Web à votre façon. Choisissez votre plateforme pour commencer.',freelandLink:'Découvrir FreeLand',description:'Nous créons des logiciels qui s’adaptent à votre façon de travailler.'}
 };
 const picker=document.querySelector('#language');
 const storageKey='dheub-language-v2';
