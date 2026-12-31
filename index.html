@@ -13,16 +13,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--navy);color:#f7faff;font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-:focus-visible,.locale:focus-within{outline:2px solid #91caff;outline-offset:5px}
+:focus-visible{outline:2px solid #91caff;outline-offset:5px}
 header,main,footer{width:min(1080px,88%);margin-inline:auto}
 header{position:relative;padding-block:clamp(58px,9vh,108px) clamp(52px,8vh,96px)}
 h1,h2,h3,p{margin:0}
 h1{display:flex;align-items:center;font-weight:600;letter-spacing:-.038em;font-size:clamp(54px,6vw,84px);line-height:1.05}
 h1 img{width:1.4em;height:1.4em;margin-left:-.38em;margin-right:-.08em}
 .intro{color:var(--sub);font-size:clamp(17px,1.7vw,23px);font-weight:300;line-height:1.65;margin-top:10px;max-width:46ch;text-wrap:balance}
-.locale{position:absolute;top:32px;right:0;display:flex;align-items:center;gap:8px;color:#dfe7f4;font-size:14px;min-height:44px;border-radius:6px}
-.locale:hover{color:white}
-select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
 #products h2{font-size:clamp(21px,2vw,26px);font-weight:500;letter-spacing:-.015em;margin-bottom:22px}
 .product-list{display:grid;gap:clamp(28px,4vw,56px)}
 .product{border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink)}
@@ -42,7 +39,6 @@ footer a:hover{text-decoration:underline}
 @media(max-width:720px){
   header,main,footer{width:90%}
   header{padding:54px 0 42px}
-  .locale{top:14px}
   .intro{font-size:17px;max-width:32ch}
   #products h2{margin-bottom:16px}
   .product{border-radius:19px}
@@ -51,24 +47,121 @@ footer a:hover{text-decoration:underline}
   .product-title{font-size:clamp(26px,8.7vw,40px)}
   .caption{margin:12px auto 22px;font-size:14px}
 }
+
+header{padding-block:30px 0}
+h1{font-size:36px}
+.intro{font-size:clamp(32px,4.3vw,58px);line-height:1.32;font-weight:500;max-width:25ch;letter-spacing:-.025em;color:#f6f8ff;margin:clamp(48px,7vw,90px) 0 26px}
+:lang(th) .intro{letter-spacing:0;line-height:1.48;max-width:810px}
+.jump{display:inline-flex;gap:12px;align-items:center;color:#c5d9f5;font-size:15px;padding:8px 0}
+.jump:hover,.visit:hover{text-decoration:underline;text-underline-offset:4px}
+.story,.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;border-top:1px solid var(--rule);margin:clamp(46px,6vw,88px) 0 clamp(70px,8vw,112px);padding-top:36px}
+.story h2{font-size:clamp(20px,2vw,25px);font-weight:500}
+.story p,.features p{font-size:15px;line-height:1.85;color:var(--sub);font-weight:300;margin-top:12px}
+#products{scroll-margin-top:32px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.cta{scroll-margin-top:28px;font-family:inherit;cursor:pointer;border:0;line-height:1.5}
+.cta[aria-expanded=false] .less,.cta[aria-expanded=true] .more,[hidden]{display:none}
+.cta:after{content:"+";font-size:19px;line-height:1}
+.cta[aria-expanded=true]:after{content:"−"}
+.visit{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:44px;color:var(--accent)}
+.info{margin:0 7%;padding:36px 0 46px;border-top:1px solid #2e4d3d35}
+.info h4{margin:0;font-size:24px;font-weight:550}
+.features{grid-template-columns:1fr 1.45fr 1fr;gap:4%;margin:24px 0 0;padding:0;border:none}
+.features h5{font-size:17px;font-weight:550;margin:0}
+.features p{color:var(--muted);margin-top:7px;font-size:14px}
+@media(max-width:720px){
+  header{padding-top:20px}h1{font-size:30px}
+  .intro{margin:40px 0 16px;font-size:clamp(26px,7vw,34px)}
+  .story,.features{grid-template-columns:1fr;gap:26px}
+  .story{padding-top:28px;margin:34px 0 58px}
+  .story p{margin-top:6px}
+  .actions{justify-content:center;gap:8px 16px}
+  .info{padding:26px 0 34px}.info h4{font-size:21px}
+}
+.story p + p{margin-top:1em}
+
+.more-features{border-top:1px solid #2e4d3d35;margin-top:36px;padding-top:34px}
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 7%;margin-top:26px}
+.catalog h5{font-size:18px;font-weight:550;margin:0 0 12px}
+.catalog ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14px;line-height:1.75;font-weight:300;overflow-wrap:anywhere}
+.catalog li+li{margin-top:10px}
+.catalog li::marker{color:#668774}
+.more-features>p{font-size:13px;line-height:1.7;color:var(--muted);margin-top:28px;padding-top:18px;border-top:1px solid #2e4d3d35}.catalog strong{display:block;font-weight:600;color:var(--ink);font-size:15px}
+.catalog small{font-size:14px;font-weight:400}
+@media(max-width:720px){.catalog{grid-template-columns:1fr;gap:26px}.more-features{margin-top:26px;padding-top:24px}}
+
+/* Underwater canyon at the Great Barrier Reef by Erick Morales Oyola.
+   https://unsplash.com/photos/ecGbAs_v7f0 — https://unsplash.com/license */
+:root{--sub:#e1ecf5;--rule:#cee9ff38;--ease:cubic-bezier(.2,.72,.22,1)}
+body{isolation:isolate;background:#031122}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body::before{inset:-8px;background:url("reef.jpg") center 74% / cover no-repeat;filter:blur(3px) saturate(.8) brightness(.79)}
+body::after{background:linear-gradient(100deg,#020c1caa,#02132936 73%,#010b1a44),linear-gradient(#020e2033,#030f20a3 72%,#010a19cc)}
+.story p,.intro,.story h2,#products-title,.jump{text-shadow:0 1px 6px #0005}
+.jump{color:#ecf8ff}
+header{z-index:2}
+.brand-area{position:relative;width:fit-content}
+.brand,.locale-button,.languages button{appearance:none;cursor:pointer;border:0;color:inherit;background:none;font:inherit;letter-spacing:inherit;padding:0}
+.brand{display:flex;align-items:center;transform-origin:12% center;transition:transform .52s var(--ease);border-radius:8px}
+.brand svg{width:1.4em;height:1.4em;margin-left:-.38em;margin-right:-.08em;fill:white}
+.brand[aria-expanded=true]{transform:scale(1.14)}
+.locale{position:absolute;top:33px;right:0}
+.locale-button{display:flex;gap:9px;align-items:center;border-radius:28px;border:1px solid #def2ff50;min-height:42px;padding:0 16px;font-size:14px;background:#081c304d;transition:background .28s}
+.locale-button:hover,.locale-button[aria-expanded=true]{background:#193850cc}
+.locale-button svg:last-child{transition:transform .32s var(--ease)}
+.locale-button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.surface{position:absolute;top:calc(100% + 14px);border-radius:18px;border:1px solid #b1d9ed42;background:#061a2bef;backdrop-filter:blur(22px);box-shadow:0 18px 64px #0005;color:#f6fbff;opacity:0;visibility:hidden;transform:translateY(-7px) scale(.975);transition:opacity .3s ease,transform .42s var(--ease),visibility 0s .42s;z-index:5}
+.surface.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.origin{left:0;width:min(420px,88vw);padding:22px 24px;transform-origin:top left;pointer-events:none}
+.origin.open{pointer-events:auto}
+.origin::before{content:"";position:absolute;inset:-17px 0 100%}
+.origin b{font-size:21px;letter-spacing:-.02em;font-weight:550}
+.origin p{font-size:15px;line-height:1.7;color:var(--sub);margin-top:9px}
+.languages{right:0;transform-origin:top right;padding:8px;width:min(275px,90vw);max-height:calc(100dvh - 110px);overflow:auto}
+.languages button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 13px;min-height:44px;font-size:15px;border-radius:11px;transition:background .22s}
+.languages button:first-child{margin-bottom:6px;border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0}
+.languages button:before{content:attr(data-code);font-size:11px;letter-spacing:.04em;color:#aed0df;min-width:22px}
+.languages button:hover,.languages button:focus-visible{background:#a2dfff1c;outline-offset:-2px}
+.languages button[aria-pressed=true]{background:#88d4eb2b;color:#d0f5ff}
+.languages button[aria-pressed=true]::after{content:"";margin-left:auto;width:6px;height:12px;border:solid #9ee8fe;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);flex:none}
+@media(max-width:720px){.locale{top:20px}.locale-button{min-height:40px;padding:0 12px}.origin{padding:18px 20px}body::before{background-size:auto max(155%,175vw);background-position:50% 86%;filter:blur(2.5px) brightness(.64)}}
+@media(prefers-reduced-motion:reduce){.brand,.surface,.locale-button,.locale-button svg:last-child,.languages button{transition:none}}
 </style>
 </head>
 <body id="top">
 <header>
-<h1><img src="dheub.svg" alt="">dheub</h1>
+<div class="brand-area">
+<h1><button class="brand" type="button" aria-expanded="false" aria-controls="origin"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="matrix(1.372385,0,0,1.372385,-190.349804,-190.456521)">
+        <path d="M520.6,217.5C524.9,224 533.6,254.7 537,274.7C545.9,328.1 539.6,377.4 518.5,420.7C508.8,440.6 501.8,450.5 469.7,489.9C452.3,511.1 445,524.6 444.2,536.6C443.7,545.2 444.8,548.7 449.6,552.9C456.3,558.8 468.7,557.7 480,550.3C483,548.3 494.7,537.6 506,526.5C529.5,503.5 539,495 551,486.4C574.7,469.4 592.8,462.3 615,461.3C645.3,459.9 668.4,473 681.4,498.9C687.7,511.3 689.3,519.2 689.4,537C689.5,554.3 688.3,561.2 682.3,578.5C675.2,598.8 665.9,615 639.9,652.2C607.9,697.8 603,707.5 592.1,748.5C585.6,773 579.7,785.1 569.4,795.4C546.9,817.9 510.7,810.7 496,780.7C491,770.3 488.8,760.2 488.7,745.5C488.5,730.2 489.9,721.6 495,706C502,684.7 510,671 535.9,636.1C561.3,602.1 565.6,594.2 566.7,581C568,563.5 554.1,557.2 531.1,564.9C526.1,566.6 519.7,569.1 516.8,570.6C503.9,577 484.8,589.3 472.5,599.1C446.4,619.8 427.9,629 406.2,632C381.8,635.3 358.3,625.2 345.5,605.9C328.9,581 330.6,547 349.9,517.4C362,498.8 377.5,483.7 405.4,463.2C451.4,429.3 462,421.1 473.3,410.1C487.6,396.2 496,385.3 503.3,371.1C514,350.4 518.3,331.5 518.3,305C518.4,282.9 515.6,265.9 508.3,242.2C504.5,229.9 506.4,221.4 513.9,216.6C517.5,214.4 518.7,214.6 520.6,217.5ZM510.4,402.3C503.3,413 494.5,423.3 483,434.3C473,443.9 464.5,450.9 425.5,481.9C400.3,501.9 384.3,519.8 376.4,536.5C370.8,548.5 369.6,554.1 370.3,565.9C371,580 375.4,588.2 385.1,593.5C389.7,596 391.8,596.5 399.5,596.8C405.5,597.1 410.8,596.7 415.4,595.6C427.3,592.8 444.3,583.9 455.4,574.7L460.2,570.6L454,569.4C437.8,566 429,554 430.3,536.6C431.3,521.3 439.3,506.1 458.4,482.6C489.8,444 498.3,432.3 506,416.9C510,409.1 515.2,396.8 514.7,396.4C514.6,396.3 512.7,398.9 510.4,402.3ZM597.9,494.5C584.3,497.2 569.5,505.1 553,518.3C545.6,524.2 513.6,555.9 514.3,556.6C514.5,556.8 518.2,555.4 522.6,553.5C553.3,540.4 577.9,548.7 581.8,573.6C584.6,591.1 577.6,607 551.8,641.8C525.3,677.5 514.2,699.2 510.4,723C506,750.2 514.1,772.5 529.8,776.5C537.2,778.5 542,777 547.4,770.9C553.1,764.6 556.9,755.2 562.5,734.3C572.5,696.1 580.9,679.1 611.5,635C642.6,590.2 652.6,568.9 653.7,544.5C655,517 643.7,499.9 620.8,494.5C613.3,492.7 606.8,492.7 597.9,494.5Z" style="fill:white;"/>
+    </g></svg>dheub</button></h1>
+<div class="surface origin" id="origin" aria-hidden="true">
+<b>*dheub-</b>
+<p data-i="root">The name dheub comes from a Proto-Indo-European (PIE) root meaning “deep”.</p>
+<p data-i="meaning">To us, it means starting at the deepest layer, whether we’re building a browser or an operating system.</p>
+</div></div>
 <p class="intro" data-i="description">We build software you can make your own.</p>
-<label class="locale">
+<div class="locale"><button class="locale-button" type="button" aria-label="Language" aria-expanded="false" aria-controls="languages">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
 <span id="current" aria-hidden="true">EN</span>
 <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor"/></svg>
-<select id="language" aria-label="Language">
-<option value="auto" data-i="auto">Automatic</option>
-<option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option>
-<option value="zh" lang="zh-Hans">简体中文</option><option value="ja" lang="ja">日本語</option>
-<option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option>
-</select></label>
+</button>
+<div class="surface languages" id="languages" role="group" aria-hidden="true">
+<button type="button" data-lang="auto" data-code="◎" data-i="auto">Automatic</button>
+<button type="button" data-lang="th" data-code="TH" lang="th">ไทย</button>
+<button type="button" data-lang="en" data-code="EN" lang="en">English</button>
+<button type="button" data-lang="zh" data-code="ZH" lang="zh">简体中文</button>
+<button type="button" data-lang="ja" data-code="JA" lang="ja">日本語</button>
+<button type="button" data-lang="es" data-code="ES" lang="es">Español</button>
+<button type="button" data-lang="fr" data-code="FR" lang="fr">Français</button>
+</div></div>
+<a class="jump" href="#products"><span data-i="jump">View products</span> <span aria-hidden="true">↓</span></a>
 </header>
 <main>
+<div class="story">
+  <section><h2 data-i="idea">Where we started</h2><p data-i="body">We got tired of features we never asked for and of changing how we work to fit systems that weren’t designed for our needs.</p>
+  <p data-i="purpose">We didn’t start dheub just to be another competitor. We wanted to build something we’d love to use ourselves, with the things we felt were missing.</p></section>
+  <section><h2 data-i="design">What you get to choose</h2><p data-i="designBody">At dheub, we want you to decide which features to use, what to turn off and how to make each tool work for you. That idea guides every product we build.</p></section>
+</div>
 <section id="products" aria-labelledby="products-title">
 <h2 id="products-title" data-i="products">Products</h2>
 <div class="product-list">
@@ -79,9 +172,40 @@ footer a:hover{text-decoration:underline}
   <div class="copy">
     <h3 class="product-title" id="freeland-title">FreeLand Browser</h3>
     <p class="caption" data-i="freelandTag">FreeLand Browser is built for a more personal way to explore the web. Choose your platform to get started.</p>
-    <a class="cta" href="https://freeland.dheub.com/"><span data-i="freelandLink">Explore FreeLand</span>
+    <div class="actions">
+    <button class="cta" type="button" aria-expanded="false" aria-controls="freeland-details" hidden><span class="more" data-i="more">See more</span><span class="less" data-i="less">See less</span></button>
+    <a class="visit" href="https://freeland.dheub.com/"><span data-i="freelandLink">Explore FreeLand</span>
     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2h11v11"/></svg></a>
+    </div>
   </div>
+  </div>
+  <div class="info" id="freeland-details">
+    <h4 data-i="features">Features on Mac</h4>
+    <div class="features"><section><h5 data-i="focus">Page Only</h5><p data-i="focusBody">Choose Show Page Only from the View menu to hide tabs and the toolbar. Press Esc to bring them back.</p></section><section><h5 data-i="privacy">Privacy</h5><p data-i="privacyBody">We don’t store your FreeLand Browser usage data on our servers. You can manage your browsing history and profiles directly on your device. Manage Profiles helps protect your privacy by keeping website data separate for each profile.</p></section><section><h5 data-i="ext">Build extensions</h5><p data-i="extBody">Use HTML, CSS and JavaScript to create your own tools. Connect them to tabs and pages through fl.js.</p></section></div>
+    <div class="more-features"><h4 data-i="extra">And many more features</h4><div class="catalog"><section><h5 data-i="profiles">Profiles and privacy</h5><ul><li><strong lang="en">Don’t Remember Me <small>(Super Private)</small></strong><span data-i="forget">Enable Super Private in a profile to clear a site’s Local Storage when its last tab in that profile closes or leaves the site. This does not clear history or cookies.</span></li>
+<li><span data-i="separate">Switch profiles to use the same site with separate Local Storage, cookies, IndexedDB and cache.</span></li>
+<li><span data-i="manage">Create, rename, switch or delete profiles in Manage Profiles.</span></li>
+<li><span data-i="logging">Choose per profile whether permitted extensions receive interaction types and address bar text.</span></li>
+<li><span data-i="tor">Toggle Tor Mode and check connection status and startup logs.</span></li>
+</ul></section>
+<section><h5 data-i="storage">Website data</h5><ul><li><span data-i="edit">Select a profile and site to inspect, add, rename or edit Local Storage entries and delete several at once.</span></li>
+<li><span data-i="json">Export selected keys as JSON or drop JSON files to import values.</span></li>
+<li><span data-i="ua">Choose a preset or enter a custom User-Agent for each profile.</span></li>
+<li><span data-i="history">Reopen pages, delete individual visits or clear your browsing history.</span></li>
+<li><span data-i="downloads">Open downloads or their folder. Remove records without deleting files from your Mac.</span></li>
+</ul></section>
+<section><h5 data-i="browse">Tabs and browsing</h5><ul><li><span data-i="tabs">Drag tabs to reorder them. In Activity, select several tabs to change their mode or close them together.</span></li>
+<li><span data-i="lazy">Switch tabs between Active and Lazy Mode, or freeze and resume a tab.</span></li>
+<li><span data-i="search">Pick Google, Bing, DuckDuckGo, Yahoo or Brave for each profile.</span></li>
+<li><span data-i="appearance">Switch between light and dark themes in Settings.</span></li>
+</ul></section>
+<section><h5 data-i="tools">Extensions and developer tools</h5><ul><li><span data-i="install">Install a ZIP extension or add a website by URL. Enable, disable or remove extensions.</span></li>
+<li><span data-i="source">View and edit extension source code, save changes and export a ZIP.</span></li>
+<li><span data-i="console">Write and run JavaScript on the current page. View or pause console output.</span></li>
+<li><span data-i="files">Inspect HTML, CSS, JavaScript and text files. Edit them and try changes on the page.</span></li>
+<li><span data-i="local">Build a local page copy, save edits, preview it and export a ZIP.</span></li>
+</ul></section>
+</div><p data-i="compat">Freeze requires macOS 14 or later. On earlier versions, extra profiles keep website data only for the current session.</p></div>
   </div>
 </div>
 <!-- Insert the next .product div here with an h3 and separate translation keys. -->
@@ -91,35 +215,347 @@ footer a:hover{text-decoration:underline}
 <footer><span>© dheub</span><a href="#top"><span data-i="top">Back to top</span> ↑</a></footer>
 <script>
 const messages={
- th:{products:'ผลิตภัณฑ์ของเรา',top:'กลับขึ้นด้านบน',language:'ภาษา',auto:'ตามเบราว์เซอร์',freelandTag:'FreeLand Browser ออกแบบมาให้คุณท่องเว็บในแบบของตัวเอง เลือกแพลตฟอร์มของคุณเพื่อเริ่มใช้งาน',freelandLink:'รู้จัก FreeLand',description:'เราพัฒนาซอฟต์แวร์ที่คุณปรับให้เข้ากับวิธีทำงานของตัวเองได้'},
- en:{products:'Our products',top:'Back to top',language:'Language',auto:'Use browser language',freelandTag:'FreeLand Browser is built for a more personal way to explore the web. Choose your platform to get started.',freelandLink:'Explore FreeLand',description:'We build software you can make your own.'},
- zh:{products:'产品',top:'返回顶部',language:'语言',auto:'跟随浏览器语言',freelandTag:'FreeLand Browser 让你以自己的方式探索网络。选择你的平台，开始使用。',freelandLink:'了解 FreeLand',description:'我们开发的软件，可以按你的使用习惯自由定制。'},
- ja:{products:'製品',top:'ページ上部へ',language:'言語',auto:'ブラウザの言語に合わせる',freelandTag:'FreeLand Browser は、自分らしくウェブを楽しめるように設計されています。お使いのプラットフォームを選んで始めましょう。',freelandLink:'FreeLand について',description:'一人ひとりの使い方に合わせられるソフトウェアを開発しています。'},
- es:{products:'Nuestros productos',top:'Volver arriba',language:'Idioma',auto:'Usar el idioma del navegador',freelandTag:'FreeLand Browser está diseñado para que explores la web a tu manera. Elige tu plataforma para empezar.',freelandLink:'Descubre FreeLand',description:'Creamos software que puedes adaptar a tu forma de trabajar.'},
- fr:{products:'Nos produits',top:'Haut de page',language:'Langue',auto:'Langue du navigateur',freelandTag:'FreeLand Browser vous permet d’explorer le Web à votre façon. Choisissez votre plateforme pour commencer.',freelandLink:'Découvrir FreeLand',description:'Nous créons des logiciels qui s’adaptent à votre façon de travailler.'}
+ th:{"root": "ชื่อ dheub มาจากรากศัพท์ *dheub- ในภาษาอินโด-ยูโรเปียนดั้งเดิม (PIE) ที่แปลว่า “ลึก”", "meaning": "สำหรับเรา ไม่ว่าจะสร้างเบราว์เซอร์หรือระบบปฏิบัติการ เราเริ่มจากชั้นที่ลึกที่สุดของระบบ แล้วค่อยออกแบบขึ้นมาจนถึงสิ่งที่คุณเห็นบนหน้าจอ",
+  "compat": "Freeze ต้องใช้ macOS 14 ขึ้นไป บน macOS รุ่นก่อนหน้า โปรไฟล์เพิ่มเติมจะแยกข้อมูลไว้เฉพาะรอบที่ใช้งาน",
+  "extra": "และฟีเจอร์อีกมากมาย",
+  "profiles": "โปรไฟล์และความเป็นส่วนตัว",
+  "forget": "เปิด Super Private ในโปรไฟล์ เมื่อแท็บสุดท้ายของเว็บไซต์นั้นปิดหรือเปลี่ยนไปเว็บอื่น FreeLand จะล้าง Local Storage ของเว็บนั้นในโปรไฟล์นี้ โหมดนี้ไม่ล้างประวัติหรือคุกกี้",
+  "separate": "สลับโปรไฟล์เพื่อใช้เว็บเดียวกันแยกกันได้ แต่ละโปรไฟล์มี Local Storage คุกกี้ IndexedDB และแคชของตัวเอง",
+  "manage": "สร้าง เปลี่ยนชื่อ สลับ หรือลบโปรไฟล์ใน Manage Profiles",
+  "logging": "เลือกได้ในแต่ละโปรไฟล์ว่าจะให้ส่วนขยายที่มีสิทธิ์รับข้อมูลการโต้ตอบกับหน้าเว็บและข้อความในแถบที่อยู่หรือไม่",
+  "tor": "เปิดหรือปิด Tor Mode ดูสถานะการเชื่อมต่อและบันทึกการเริ่มทำงานของ Tor",
+  "storage": "จัดการข้อมูลเว็บไซต์",
+  "edit": "เลือกโปรไฟล์และเว็บไซต์เพื่อดู เพิ่ม เปลี่ยนชื่อ หรือแก้ไขค่า Local Storage และลบหลายรายการพร้อมกัน",
+  "json": "ส่งออกคีย์ที่เลือกเป็น JSON หรือลากไฟล์ JSON เข้ามาเพื่อนำเข้าค่า",
+  "ua": "เลือกหรือระบุ User-Agent เองแยกตามโปรไฟล์",
+  "history": "เปิดหน้าที่เคยเข้าชมอีกครั้ง ลบเฉพาะรายการ หรือล้างประวัติทั้งหมด",
+  "downloads": "เปิดไฟล์หรือโฟลเดอร์ดาวน์โหลด และลบรายการออกจากประวัติโดยเก็บไฟล์ไว้บน Mac",
+  "browse": "แท็บและการท่องเว็บ",
+  "tabs": "ลากเพื่อเรียงแท็บใหม่ หรือเลือกหลายแท็บใน Activity เพื่อเปลี่ยนโหมดหรือปิดพร้อมกัน",
+  "lazy": "สลับแท็บระหว่าง Active กับ Lazy Mode หรือใช้ Freeze เพื่อพักแท็บแล้วกลับมาทำงานต่อ",
+  "search": "ตั้งเครื่องมือค้นหาแยกตามโปรไฟล์ เลือกได้ทั้ง Google, Bing, DuckDuckGo, Yahoo และ Brave",
+  "appearance": "สลับธีมสว่างและมืดใน Settings",
+  "tools": "ส่วนขยายและเครื่องมือพัฒนา",
+  "install": "ติดตั้งส่วนขยายจาก ZIP หรือเพิ่มเว็บไซต์เป็นส่วนขยายจาก URL แล้วเลือกเปิด ปิด หรือลบได้",
+  "source": "ดูและแก้ไขซอร์สโค้ดส่วนขยาย บันทึกการเปลี่ยนแปลงและส่งออกเป็น ZIP",
+  "console": "เขียนและรัน JavaScript บนหน้าที่เปิดอยู่ ดูผลลัพธ์ในคอนโซลหรือพักการแสดงผล",
+  "files": "เปิดดูและแก้ไข HTML, CSS, JavaScript และไฟล์ข้อความ แล้วทดลองใช้การเปลี่ยนแปลงในหน้าเว็บ",
+  "local": "สร้างสำเนาเว็บบนเครื่อง บันทึกการแก้ไข ดูตัวอย่าง และส่งออกเป็น ZIP"
+,
+  "idea": "จุดเริ่มต้นของเรา",
+  "body": "บางทีเราก็เหนื่อยกับฟีเจอร์ที่เพิ่มเข้ามาโดยที่เราไม่ได้ขอ หรือการต้องปรับตัวเข้าหาระบบที่ออกแบบมาไม่ตรงกับความต้องการของเรา",
+  "purpose": "เราไม่ได้สร้าง dheub ขึ้นมาเพียงเพื่อเป็นอีกหนึ่งคู่แข่งในตลาด เราแค่อยากสร้างสิ่งที่ดีในแบบที่เราเองอยากใช้ และเติมเต็มสิ่งที่เรารู้สึกว่ายังขาดหายไป",
+  "design": "คุณเลือกได้เอง",
+  "designBody": "เราอยากให้คุณเลือกได้ว่าจะใช้ฟีเจอร์ไหน ปิดอะไรไว้ก่อน และปรับเครื่องมือให้เข้ากับวิธีทำงานของคุณอย่างไร นี่คือแนวคิดที่เราใช้ในการออกแบบทุกผลิตภัณฑ์ของ dheub",
+  "jump": "ดูผลิตภัณฑ์",
+  "more": "ดูเพิ่มเติม",
+  "less": "แสดงน้อยลง",
+  "features": "ฟีเจอร์บน Mac",
+  "focus": "อ่านแบบเต็มหน้า",
+  "focusBody": "เลือก Show Page Only ในเมนู View เพื่อซ่อนแท็บและแถบเครื่องมือ กด Esc เพื่อกลับมาดูตามเดิม",
+  "privacy": "ความเป็นส่วนตัว",
+  "privacyBody": "เราไม่เก็บข้อมูลการใช้งาน FreeLand Browser ของคุณไว้บนเซิร์ฟเวอร์ของเรา คุณจัดการประวัติการท่องเว็บและข้อมูลโปรไฟล์ได้บนเครื่องของคุณเอง เมนู Manage Profiles ช่วยปกป้องความเป็นส่วนตัวโดยแยกข้อมูลเว็บไซต์ของแต่ละโปรไฟล์ออกจากกัน",
+  "ext": "สร้างส่วนขยายของคุณ",
+  "extBody": "ใช้ HTML, CSS และ JavaScript สร้างเครื่องมือของคุณเอง แล้วเชื่อมกับแท็บและหน้าเว็บผ่าน fl.js"
+,
+ products:'ผลิตภัณฑ์ของเรา',top:'กลับขึ้นด้านบน',language:'ภาษา',auto:'ตามเบราว์เซอร์',freelandTag:'FreeLand Browser ออกแบบมาให้คุณท่องเว็บในแบบของตัวเอง เลือกแพลตฟอร์มของคุณเพื่อเริ่มใช้งาน',freelandLink:'รู้จัก FreeLand',description:'เราพัฒนาซอฟต์แวร์ที่คุณปรับให้เข้ากับวิธีทำงานของตัวเองได้'},
+ en:{"root": "The name dheub comes from the Proto-Indo-European (PIE) root *dheub-, meaning “deep”.", "meaning": "For us, depth means starting at the deepest layer of a system. Whether we’re building a browser or an operating system, we work from the foundations up.",
+  "compat": "Freeze requires macOS 14 or later. On earlier versions, extra profiles keep website data only for the current session.",
+  "extra": "And many more features",
+  "profiles": "Profiles and privacy",
+  "forget": "Enable Super Private in a profile to clear a site’s Local Storage when its last tab in that profile closes or leaves the site. This does not clear history or cookies.",
+  "separate": "Switch profiles to use the same site with separate Local Storage, cookies, IndexedDB and cache.",
+  "manage": "Create, rename, switch or delete profiles in Manage Profiles.",
+  "logging": "Choose per profile whether permitted extensions receive interaction types and address bar text.",
+  "tor": "Toggle Tor Mode and check connection status and startup logs.",
+  "storage": "Website data",
+  "edit": "Select a profile and site to inspect, add, rename or edit Local Storage entries and delete several at once.",
+  "json": "Export selected keys as JSON or drop JSON files to import values.",
+  "ua": "Choose a preset or enter a custom User-Agent for each profile.",
+  "history": "Reopen pages, delete individual visits or clear your browsing history.",
+  "downloads": "Open downloads or their folder. Remove records without deleting files from your Mac.",
+  "browse": "Tabs and browsing",
+  "tabs": "Drag tabs to reorder them. In Activity, select several tabs to change their mode or close them together.",
+  "lazy": "Switch tabs between Active and Lazy Mode, or freeze and resume a tab.",
+  "search": "Pick Google, Bing, DuckDuckGo, Yahoo or Brave for each profile.",
+  "appearance": "Switch between light and dark themes in Settings.",
+  "tools": "Extensions and developer tools",
+  "install": "Install a ZIP extension or add a website by URL. Enable, disable or remove extensions.",
+  "source": "View and edit extension source code, save changes and export a ZIP.",
+  "console": "Write and run JavaScript on the current page. View or pause console output.",
+  "files": "Inspect HTML, CSS, JavaScript and text files. Edit them and try changes on the page.",
+  "local": "Build a local page copy, save edits, preview it and export a ZIP."
+,
+  "idea": "Where we started",
+  "body": "We got tired of features we never asked for and of changing how we work to fit systems that weren’t designed for our needs.",
+  "purpose": "We didn’t start dheub just to be another competitor. We wanted to build something we’d love to use ourselves, with the things we felt were missing.",
+  "design": "What you get to choose",
+  "designBody": "At dheub, we want you to decide which features to use, what to turn off and how to make each tool work for you. That idea guides every product we build.",
+  "jump": "View products",
+  "more": "See more",
+  "less": "See less",
+  "features": "Features on Mac",
+  "focus": "Page Only",
+  "focusBody": "Choose Show Page Only from the View menu to hide tabs and the toolbar. Press Esc to bring them back.",
+  "privacy": "Privacy",
+  "privacyBody": "We don’t store your FreeLand Browser usage data on our servers. You can manage your browsing history and profiles directly on your device. Manage Profiles helps protect your privacy by keeping website data separate for each profile.",
+  "ext": "Build extensions",
+  "extBody": "Use HTML, CSS and JavaScript to create your own tools. Connect them to tabs and pages through fl.js."
+,
+ products:'Our products',top:'Back to top',language:'Language',auto:'Use browser language',freelandTag:'FreeLand Browser is built for a more personal way to explore the web. Choose your platform to get started.',freelandLink:'Explore FreeLand',description:'We build software you can make your own.'},
+ zh:{"root": "dheub 源自原始印欧语（PIE）词根 *dheub-，意为“深”。", "meaning": "对我们来说，深意味着从系统最底层开始。无论是浏览器还是操作系统，我们都从基础做起，逐层构建。",
+  "compat": "冻结标签页需要 macOS 14 或更高版本。在较早版本中，额外个人资料的网站数据仅保留至本次会话结束。",
+  "extra": "更多功能",
+  "profiles": "个人资料与隐私",
+  "forget": "在个人资料中开启 Super Private。关闭该网站的最后一个标签页或在其中转到其他网站时，FreeLand 会清除该网站在此个人资料中的本地存储，但不会清除历史记录或 Cookie。",
+  "separate": "切换个人资料即可分开使用同一网站。每个个人资料都有独立的本地存储、Cookie、IndexedDB 和缓存。",
+  "manage": "在 Manage Profiles 中新建、重命名、切换或删除个人资料。",
+  "logging": "为每个个人资料设置是否允许已授权的扩展接收网页交互类型和地址栏文本。",
+  "tor": "开关 Tor 模式，查看连接状态和启动日志。",
+  "storage": "网站数据",
+  "edit": "选择个人资料和网站，查看、新建、重命名或编辑本地存储条目，也可批量删除。",
+  "json": "将选定的键导出为 JSON，或拖入 JSON 文件导入数据。",
+  "ua": "为每个个人资料选择预设或自定义 User-Agent。",
+  "history": "重新打开网页，删除指定记录或清空历史记录。",
+  "downloads": "打开下载文件或文件夹。移除下载记录时，Mac 上的文件会保留。",
+  "browse": "标签页与浏览",
+  "tabs": "拖动标签页排序，或在 Activity 中批量切换模式或关闭标签页。",
+  "lazy": "在 Active 和 Lazy 模式间切换，也可以冻结和恢复标签页。",
+  "search": "每个个人资料都能单独选择 Google、Bing、DuckDuckGo、Yahoo 或 Brave。",
+  "appearance": "在设置里切换浅色和深色主题。",
+  "tools": "扩展与开发工具",
+  "install": "通过 ZIP 安装扩展或用网址添加网站作为扩展。可启用、停用或删除扩展。",
+  "source": "查看和编辑扩展源码，保存更改并导出 ZIP。",
+  "console": "在当前页面编写和运行 JavaScript，查看或暂停控制台输出。",
+  "files": "查看并编辑 HTML、CSS、JavaScript 和文本文件，在页面上试用更改。",
+  "local": "创建网页的本地副本，保存修改、预览并导出 ZIP。"
+,
+  "idea": "我们的起点",
+  "body": "有时，我们也会厌倦那些从没要求添加的功能。有些系统的设计不符合实际需求，我们却不得不改变自己的工作方式来适应它们。",
+  "purpose": "我们创立 dheub，并不只是为了在市场上多一个竞争者。我们只是想做出自己也喜欢用的好产品，补上那些我们一直觉得缺少的东西。",
+  "design": "由你来选择",
+  "designBody": "在 dheub，我们希望由你决定使用哪些功能、关闭哪些功能，以及如何调整工具来适应自己的习惯。这是我们设计每一款产品的出发点。",
+  "jump": "查看产品",
+  "more": "查看更多",
+  "less": "收起",
+  "features": "Mac 版功能",
+  "focus": "只显示网页",
+  "focusBody": "在 View 菜单中选择 Show Page Only，即可隐藏标签页和工具栏。按 Esc 键可恢复显示。",
+  "privacy": "隐私保护",
+  "privacyBody": "我们不会在服务器上存储你的 FreeLand Browser 使用数据。你可以直接在设备上管理浏览记录和个人资料。Manage Profiles 会将不同个人资料的网站数据分开，保护你的隐私。",
+  "ext": "开发扩展",
+  "extBody": "用 HTML、CSS 和 JavaScript 创建工具，通过 fl.js 与标签页和网页交互。"
+,
+ products:'产品',top:'返回顶部',language:'语言',auto:'跟随浏览器语言',freelandTag:'FreeLand Browser 让你以自己的方式探索网络。选择你的平台，开始使用。',freelandLink:'了解 FreeLand',description:'我们开发的软件，可以按你的使用习惯自由定制。'},
+ ja:{"root": "dheub の名前は、インド・ヨーロッパ祖語（PIE）で「深い」を意味する語根 *dheub- に由来します。", "meaning": "私たちにとって深さとは、システムの最も深い層から始めること。ブラウザも OS も、土台から一つずつ組み上げていきます。",
+  "compat": "Freeze は macOS 14 以降に対応しています。それ以前のバージョンでは、追加プロファイルのサイトデータはセッション終了時まで保持されます。",
+  "extra": "その他の機能",
+  "profiles": "プロファイルとプライバシー",
+  "forget": "プロファイルで Super Private を有効にすると、そのサイトの最後のタブを閉じるか別のサイトに移動したときに、そのプロファイル内の対象サイトの Local Storage が消去されます。履歴や Cookie は対象外です。",
+  "separate": "プロファイルを切り替えると、同じサイトでも Local Storage、Cookie、IndexedDB、キャッシュを分けて使えます。",
+  "manage": "Manage Profiles でプロファイルを作成、改名、切り替え、削除できます。",
+  "logging": "許可済みの拡張機能に操作の種類やアドレスバーの文字列を渡すかどうかをプロファイルごとに選べます。",
+  "tor": "Tor モードの切り替え、接続状態や起動ログの確認ができます。",
+  "storage": "サイトデータ",
+  "edit": "プロファイルとサイトを選び、Local Storage の項目を表示、追加、改名、編集、一括削除できます。",
+  "json": "選んだキーを JSON で書き出し、JSON ファイルをドロップして値を読み込めます。",
+  "ua": "プロファイルごとに既定の User-Agent を選択するか、自分で指定できます。",
+  "history": "履歴からページを開き直したり、履歴を個別または一括で削除したりできます。",
+  "downloads": "ダウンロードしたファイルやフォルダを開き、Mac にファイルを残したまま記録だけを削除できます。",
+  "browse": "タブとブラウジング",
+  "tabs": "ドラッグでタブを並べ替え、Activity で複数のタブのモード変更や一括終了ができます。",
+  "lazy": "Active と Lazy Mode を切り替えたり、タブを一時停止して再開したりできます。",
+  "search": "プロファイルごとに Google、Bing、DuckDuckGo、Yahoo、Brave を選べます。",
+  "appearance": "設定でライトテーマとダークテーマを切り替えられます。",
+  "tools": "拡張機能と開発ツール",
+  "install": "ZIP から拡張機能をインストールしたり、URL でサイトを追加したりできます。有効化、無効化、削除にも対応します。",
+  "source": "拡張機能のソースコードを表示、編集、保存し、ZIP で書き出せます。",
+  "console": "現在のページで JavaScript を実行し、コンソール出力を表示または一時停止できます。",
+  "files": "HTML、CSS、JavaScript、テキストを確認、編集し、ページ上で変更を試せます。",
+  "local": "ページのローカルコピーを作成し、編集内容を保存、プレビューして ZIP に書き出せます。"
+,
+  "idea": "私たちの原点",
+  "body": "頼んでもいない機能が増えたり、必要なことができないシステムに合わせて自分の仕事の進め方を変えたりすることに、私たちも疲れを感じていました。",
+  "purpose": "市場に競合を一つ増やすためだけに、dheub を立ち上げたわけではありません。私たち自身が使いたいと思えるものを作り、これまで物足りないと感じていたところを補いたかったのです。",
+  "design": "自分で選べること",
+  "designBody": "どの機能を使い、何をオフにし、どう自分に合わせるか。それを使う人自身が決められるようにしたい。dheub のすべての製品に共通する考え方です。",
+  "jump": "製品を見る",
+  "more": "詳しく見る",
+  "less": "閉じる",
+  "features": "Mac 版の機能",
+  "focus": "ページだけを表示",
+  "focusBody": "View メニューの Show Page Only でタブとツールバーを隠せます。Esc キーで元に戻ります。",
+  "privacy": "プライバシー",
+  "privacyBody": "FreeLand Browser の利用データを当社のサーバーに保存することはありません。閲覧履歴やプロファイルはお使いの端末で管理できます。Manage Profiles では、プライバシーを守るためにウェブサイトのデータをプロファイルごとに分けられます。",
+  "ext": "拡張機能の開発",
+  "extBody": "HTML、CSS、JavaScript で独自のツールを作り、fl.js を通じてタブやページを操作できます。"
+,
+ products:'製品',top:'ページ上部へ',language:'言語',auto:'ブラウザの言語に合わせる',freelandTag:'FreeLand Browser は、自分らしくウェブを楽しめるように設計されています。お使いのプラットフォームを選んで始めましょう。',freelandLink:'FreeLand について',description:'一人ひとりの使い方に合わせられるソフトウェアを開発しています。'},
+ es:{"root": "El nombre dheub viene de la raíz protoindoeuropea (PIE) *dheub-, que significa «profundo».", "meaning": "Para nosotros, la profundidad empieza en la capa más profunda del sistema. Tanto un navegador como un sistema operativo se construyen desde sus cimientos.",
+  "compat": "Freeze requiere macOS 14 o posterior. En versiones anteriores, los perfiles adicionales solo conservan los datos de los sitios durante la sesión actual.",
+  "extra": "Y muchas funciones más",
+  "profiles": "Perfiles y privacidad",
+  "forget": "Activa Super Private en un perfil. Al cerrar la última pestaña de un sitio o salir del sitio en esa pestaña, se borra su Local Storage en ese perfil. El historial y las cookies se conservan.",
+  "separate": "Cambia de perfil para usar el mismo sitio con almacenamiento local, cookies, IndexedDB y caché independientes.",
+  "manage": "Crea, renombra, cambia o elimina perfiles en Manage Profiles.",
+  "logging": "Elige por perfil si las extensiones autorizadas reciben los tipos de interacción y el texto de la barra de direcciones.",
+  "tor": "Activa o desactiva Tor y consulta el estado de conexión y los registros de inicio.",
+  "storage": "Datos de sitios web",
+  "edit": "Elige un perfil y un sitio para consultar, añadir, renombrar o editar entradas de Local Storage y borrar varias a la vez.",
+  "json": "Exporta claves a JSON o arrastra archivos JSON para importar valores.",
+  "ua": "Elige un User-Agent predefinido o personalizado para cada perfil.",
+  "history": "Vuelve a abrir páginas, borra visitas concretas o vacía el historial.",
+  "downloads": "Abre archivos o su carpeta y elimina registros sin borrar los archivos del Mac.",
+  "browse": "Pestañas y navegación",
+  "tabs": "Arrastra pestañas para ordenarlas. En Activity, cambia el modo de varias pestañas o ciérralas a la vez.",
+  "lazy": "Alterna entre Active y Lazy Mode o congela y reanuda una pestaña.",
+  "search": "Elige Google, Bing, DuckDuckGo, Yahoo o Brave para cada perfil.",
+  "appearance": "Cambia entre el tema claro y el oscuro en Ajustes.",
+  "tools": "Extensiones y desarrollo",
+  "install": "Instala extensiones desde un ZIP o añade un sitio por URL. Activa, desactiva o elimina extensiones.",
+  "source": "Consulta y edita el código de extensiones, guarda los cambios y exporta un ZIP.",
+  "console": "Escribe y ejecuta JavaScript en la página actual. Consulta o pausa la salida de la consola.",
+  "files": "Consulta y edita HTML, CSS, JavaScript y texto. Prueba los cambios en la página.",
+  "local": "Crea una copia local, guarda los cambios, previsualízala y expórtala como ZIP."
+,
+  "idea": "Nuestro punto de partida",
+  "body": "Nos cansamos de que se añadieran funciones que nunca pedimos y de tener que cambiar nuestra forma de trabajar para adaptarnos a sistemas que no respondían a nuestras necesidades.",
+  "purpose": "No creamos dheub solo para competir en el mercado. Queríamos hacer algo que nos encantara usar y que tuviera lo que echábamos en falta.",
+  "design": "Tú decides",
+  "designBody": "En dheub queremos que elijas qué funciones usar, cuáles desactivar y cómo adaptar cada herramienta a tu manera de trabajar. Esta idea guía todos nuestros productos.",
+  "jump": "Ver productos",
+  "more": "Ver más",
+  "less": "Ver menos",
+  "features": "Funciones en Mac",
+  "focus": "Solo la página",
+  "focusBody": "Elige Show Page Only en el menú View para ocultar las pestañas y la barra de herramientas. Pulsa Esc para recuperarlas.",
+  "privacy": "Privacidad",
+  "privacyBody": "No guardamos tus datos de uso de FreeLand Browser en nuestros servidores. Puedes gestionar tu historial y tus perfiles en tu dispositivo. Para proteger tu privacidad, Manage Profiles mantiene separados los datos de los sitios web de cada perfil.",
+  "ext": "Crea extensiones",
+  "extBody": "Crea herramientas con HTML, CSS y JavaScript. Usa fl.js para conectarlas con las pestañas y las páginas."
+,
+ products:'Nuestros productos',top:'Volver arriba',language:'Idioma',auto:'Usar el idioma del navegador',freelandTag:'FreeLand Browser está diseñado para que explores la web a tu manera. Elige tu plataforma para empezar.',freelandLink:'Descubre FreeLand',description:'Creamos software que puedes adaptar a tu forma de trabajar.'},
+ fr:{"root": "Le nom dheub vient de la racine proto-indo-européenne (PIE) *dheub-, qui signifie « profond ».", "meaning": "Pour nous, la profondeur commence dans les couches les plus profondes du système. Qu’il s’agisse d’un navigateur ou d’un système d’exploitation, nous partons des fondations.",
+  "compat": "Freeze nécessite macOS 14 ou une version ultérieure. Sur les versions antérieures, les profils supplémentaires conservent les données des sites uniquement pendant la session en cours.",
+  "extra": "Et bien plus encore",
+  "profiles": "Profils et confidentialité",
+  "forget": "Activez Super Private dans un profil. Quand le dernier onglet d’un site se ferme ou passe à un autre site, son stockage local est effacé pour ce profil. L’historique et les cookies sont conservés.",
+  "separate": "Changez de profil pour utiliser un même site avec un stockage local, des cookies, une base IndexedDB et un cache distincts.",
+  "manage": "Créez, renommez, sélectionnez ou supprimez des profils dans Manage Profiles.",
+  "logging": "Choisissez par profil si les extensions autorisées reçoivent les types d’interactions et le texte de la barre d’adresse.",
+  "tor": "Activez ou désactivez Tor et consultez l’état de la connexion et les journaux de démarrage.",
+  "storage": "Données des sites",
+  "edit": "Choisissez un profil et un site pour consulter, ajouter, renommer ou modifier des entrées du stockage local et en supprimer plusieurs à la fois.",
+  "json": "Exportez les clés sélectionnées au format JSON ou déposez des fichiers JSON pour importer des valeurs.",
+  "ua": "Choisissez un User-Agent prédéfini ou personnalisé pour chaque profil.",
+  "history": "Rouvrez des pages, supprimez certaines visites ou effacez tout l’historique.",
+  "downloads": "Ouvrez les téléchargements ou leur dossier et retirez des entrées sans effacer les fichiers du Mac.",
+  "browse": "Onglets et navigation",
+  "tabs": "Faites glisser les onglets pour les réorganiser. Dans Activity, changez leur mode ou fermez-les par groupe.",
+  "lazy": "Passez du mode Active au mode Lazy, ou gelez puis réactivez un onglet.",
+  "search": "Sélectionnez Google, Bing, DuckDuckGo, Yahoo ou Brave pour chaque profil.",
+  "appearance": "Passez du thème clair au thème sombre dans les réglages.",
+  "tools": "Extensions et développement",
+  "install": "Installez une extension ZIP ou ajoutez un site par URL. Activez, désactivez ou supprimez vos extensions.",
+  "source": "Consultez et modifiez le code des extensions, enregistrez vos changements et exportez un ZIP.",
+  "console": "Écrivez et exécutez du JavaScript sur la page active. Consultez ou suspendez l’affichage des résultats.",
+  "files": "Consultez et modifiez les fichiers HTML, CSS, JavaScript et texte, puis testez les changements sur la page.",
+  "local": "Créez une copie locale de la page, enregistrez les modifications, prévisualisez-la et exportez-la en ZIP."
+,
+  "idea": "Notre point de départ",
+  "body": "Nous en avions assez des fonctions ajoutées sans qu’on les demande et de devoir changer nos habitudes pour nous adapter à des systèmes mal conçus pour nos besoins.",
+  "purpose": "Nous n’avons pas créé dheub pour devenir un concurrent de plus sur le marché. Nous voulions simplement créer des outils que nous aurions plaisir à utiliser, avec ce qui nous manquait jusqu’ici.",
+  "design": "À vous de choisir",
+  "designBody": "Chez dheub, nous voulons que vous puissiez choisir les fonctions à utiliser, celles à désactiver et la façon d’adapter chaque outil à vos habitudes. Cette idée guide la conception de tous nos produits.",
+  "jump": "Voir les produits",
+  "more": "En savoir plus",
+  "less": "Réduire",
+  "features": "Fonctionnalités sur Mac",
+  "focus": "La page seule",
+  "focusBody": "Dans le menu View, choisissez Show Page Only pour masquer les onglets et la barre d’outils. Appuyez sur Échap pour les retrouver.",
+  "privacy": "Confidentialité",
+  "privacyBody": "Nous ne stockons pas vos données d’utilisation de FreeLand Browser sur nos serveurs. Vous gérez votre historique et vos profils sur votre appareil. Pour protéger votre vie privée, Manage Profiles sépare les données des sites web de chaque profil.",
+  "ext": "Créer des extensions",
+  "extBody": "Créez vos outils en HTML, CSS et JavaScript. Avec fl.js, reliez-les aux onglets et aux pages web."
+,
+ products:'Nos produits',top:'Haut de page',language:'Langue',auto:'Langue du navigateur',freelandTag:'FreeLand Browser vous permet d’explorer le Web à votre façon. Choisissez votre plateforme pour commencer.',freelandLink:'Découvrir FreeLand',description:'Nous créons des logiciels qui s’adaptent à votre façon de travailler.'}
 };
-const picker=document.querySelector('#language');
+const brand=document.querySelector('.brand'), area=brand.closest('.brand-area');
+const toggle=document.querySelector('.locale-button'), locale=toggle.closest('.locale');
+const choices=[...locale.querySelectorAll('[data-lang]')];
 const storageKey='dheub-language-v2';
+let selected='auto',pinned=false,timer;
+const shown=b=>b.getAttribute('aria-expanded')==='true';
+function show(b,value){
+ const panel=document.getElementById(b.getAttribute('aria-controls'));
+ b.setAttribute('aria-expanded',String(value));
+ panel.setAttribute('aria-hidden',String(!value));
+ panel.inert=!value;
+ panel.classList.toggle('open',value);
+}
+function hideOrigin(){clearTimeout(timer);pinned=false;show(brand,false)}
+function reveal(){show(toggle,false);clearTimeout(timer);show(brand,true)}
+area.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse' && !shown(toggle))reveal()});
+area.addEventListener('pointerleave',()=>{if(!pinned)timer=setTimeout(hideOrigin,170)});
+brand.addEventListener('focus',()=>{if(brand.matches(':focus-visible'))reveal()});
+brand.addEventListener('click',()=>{if(pinned)hideOrigin();else{pinned=true;reveal()}});
+area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget))hideOrigin()});
+toggle.addEventListener('click',()=>{hideOrigin();show(toggle,!shown(toggle))});
+locale.addEventListener('focusout',e=>{if(e.relatedTarget && !locale.contains(e.relatedTarget))show(toggle,false)});
+document.addEventListener('pointerdown',e=>{
+ if(!area.contains(e.target))hideOrigin();
+ if(!locale.contains(e.target))show(toggle,false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(shown(toggle)){toggle.focus();show(toggle,false)}
+  hideOrigin();
+ }
+});
+locale.addEventListener('keydown',e=>{
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+ e.preventDefault();hideOrigin();show(toggle,true);
+ const i=choices.indexOf(document.activeElement),n=choices.length;
+ const next=e.key==='Home'?0:e.key==='End'?n-1:e.key==='ArrowDown'?(i+1)%n:(i<1?n-1:i-1);
+ choices[next].focus();
+});
 function detect(languages){
  return languages.map(tag=>tag.toLowerCase().split(/[-_]/)[0]).find(code=>Object.hasOwn(messages,code))||'en';
 }
 function render(){
- const code=picker.value==='auto'?detect(navigator.languages?.length?navigator.languages:[navigator.language||'en']):picker.value;
+ const code=selected==='auto'?detect(navigator.languages?.length?navigator.languages:[navigator.language||'en']):selected;
  const copy=messages[code];
  document.documentElement.lang=code==='zh'?'zh-Hans':code;
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=copy[el.dataset.i]);
  document.querySelector('#current').textContent=code.toUpperCase();
  document.querySelector('meta[name="description"]').content=copy.description;
- picker.setAttribute('aria-label',copy.language);
+ toggle.setAttribute('aria-label',copy.language+' · '+code.toUpperCase());
+ document.querySelector('#languages').setAttribute('aria-label',copy.language);
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===selected)));
 }
 try{
  const saved=localStorage.getItem(storageKey);
- if(saved && Object.hasOwn(messages,saved))picker.value=saved;
+ if(saved && Object.hasOwn(messages,saved))selected=saved;
 }catch{}
-picker.addEventListener('change',()=>{
- render();
- try{if(picker.value==='auto')localStorage.removeItem(storageKey);else localStorage.setItem(storageKey,picker.value)}catch{}
-});
+choices.forEach(b=>b.addEventListener('click',()=>{
+ selected=b.dataset.lang;
+ render();toggle.focus({preventScroll:true});show(toggle,false);
+ try{if(selected==='auto')localStorage.removeItem(storageKey);else localStorage.setItem(storageKey,selected)}catch{}
+}));
+show(brand,false);show(toggle,false);
+for(const button of document.querySelectorAll('.product button[aria-controls]')){
+ const panel=document.getElementById(button.getAttribute('aria-controls'));
+ if(!panel)continue;
+ button.hidden=false;
+ panel.hidden=true;
+ button.addEventListener('click',()=>{
+   panel.hidden=!panel.hidden;
+   button.setAttribute('aria-expanded',String(!panel.hidden));
+   if(!panel.hidden && panel.getBoundingClientRect().bottom>window.innerHeight){
+     button.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   }
+ });
+}
 window.addEventListener('languagechange',render);
 render();
 </script>
